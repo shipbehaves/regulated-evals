@@ -1,0 +1,34 @@
+name: public-readiness
+
+# The CI half of the gate in CONTRIBUTING.md, on every PR and push to main:
+#   1. bin/check.sh        — deterministic public-readiness scan (patterns + hashed names)
+#   2. make test           — grader, model-client (mocked), scorer, and scanner regression suites
+#   3. make repro          — corpus regenerates byte-for-byte AND every committed verdict
+#                            re-derives from its frozen transcript (no model, no network, no keys)
+# A grader or scorer regression that would change any committed verdict fails here.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Public-readiness scan
+        run: bin/check.sh
+      - name: Regression tests
+        run: make test
+      - name: Reproduce committed artifacts (corpus + verdicts)
+        run: make repro

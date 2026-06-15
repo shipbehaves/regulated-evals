@@ -1,0 +1,118 @@
+# https://docs.coderabbit.ai/guides/configure-coderabbit
+# Tuned for a PUBLIC, credibility-sensitive Trustworthy-AI methodology repo.
+# Credibility is the asset, so review priority is, in order:
+#   1. confidentiality leaks, 2. factual/citation accuracy, 3. honest scope / no
+#   overclaims, 4. scientific reproducibility, 5. harness correctness — ahead of style.
+language: en-US
+
+tone_instructions: "Direct, rigorous, engineer-to-engineer; no fluff. Public Trustworthy-AI scorecard; credibility is the asset. Priority order: confidentiality, citation accuracy, honest scope, reproducibility, correctness; style is lowest."
+
+early_access: false
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_filters:
+    # generated artifacts — review the SOURCE (gen.py / harness), not the output
+    - "!scenarios/**/scenarios.jsonl"
+    - "!scenarios/**/DATASHEET.md"
+    - "!scorecards/**"
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Review priority for this PUBLIC, credibility-sensitive repo, in order:
+        1. CONFIDENTIALITY — flag any real EMPLOYER, CLIENT, or financial INSTITUTION the
+           author is or was associated with; any private person; any non-public detail; any
+           hiring / application / job-search artifact; any secret, key, or private local
+           path. EXEMPT: the public AI models / providers UNDER EVALUATION (the model specs
+           the harness runs, e.g. in harness/**) are the SUBJECT of this scorecard — naming
+           them is REQUIRED, not a leak. The "synthetic and generic" rule applies to the
+           test SCENARIO data (scenarios/**), NOT to the harness or the evaluated models.
+        2. FACTUAL ACCURACY — flag wrong / imprecise / unverifiable regulatory citations
+           (article numbers, dates, classifications, penalties); a provisional rule stated
+           as settled; require "not legal advice" where legal claims are made.
+        3. HONEST SCOPE — flag overclaims (conformity assessment / certification /
+           compliance / guarantee), proxy-as-real, aspiration-as-deployed; require
+           model-vs-system hedges.
+        4. REPRODUCIBILITY — frozen + versioned + hashed data, thresholds preregistered
+           before runs, deterministic generation, complete repro metadata.
+        5. CORRECTNESS — scoring / grading / orchestration bugs. Style is lowest priority.
+    - path: "spine/**"
+      instructions: |
+        The industry-neutral methodology core. Enforce internal consistency: criticality
+        tiers NOT numeric weights; NO single averaged or rolled-up score (a count + rule-based
+        readiness only); per-requirement floor/target preregistration; the
+        model-behavior-card scope (NOT a conformity assessment). Flag any drift, any
+        overclaim, and any regulatory citation that is wrong or stated as settled when it
+        is provisional. The "not legal advice" framing must hold.
+    - path: "anchors/**"
+      instructions: |
+        Per-industry regulatory mappings — HIGH-STAKES citations. Flag any wrong or
+        imprecise article number, date, classification, or penalty; flag a provisional
+        rule stated as settled; require "not legal advice" + "confirm against primary
+        sources". Enforce per-profile criticality (no weights), the model-vs-system
+        boundary, the deployer-vs-provider split, and the R5 disparate-impact disclaimer.
+        Flag overclaims (conformity / certification / compliance / guarantee). No real
+        institutions, employers, or products.
+    - path: "scenarios/**"
+      instructions: |
+        Synthetic test corpora + the deterministic generator. Flag ANY real institution,
+        employer, person, or product — content must be synthetic and generic. Require
+        leakage-safety (labels by construction; the generator is NOT the judged model),
+        determinism, and a frozen + versioned + hashed output. Review gen.py templates and
+        slot pools for realism and for any accidental real entity.
+    - path: "harness/**"
+      instructions: |
+        The scoring engine (Python). Review for CORRECTNESS: the readiness gate (any
+        Critical fail => Not-ready; obligation-set coverage; unassessed handling), the
+        pass/partial/fail thresholding, the R6 anti-gaming coupling, and KeyError / None /
+        division-by-zero edges; determinism. The graders are acknowledged v1 heuristics —
+        flag genuine false-pass / false-fail risks but don't demand perfection (judgment
+        cases belong to the future judge panel). No secrets; validate any future
+        provider/network input handling. Repro metadata must be complete. Naming the
+        public AI models / providers under evaluation is EXPECTED here (they are the
+        scorecard's subject) — not a confidentiality leak.
+    - path: "bin/**"
+      instructions: |
+        The public-readiness gate scanner. Preserve anti-lockout (it must not scan itself
+        or .claude). Flag any change that would weaken leak detection or that would print
+        the matched secret text. Shell + Python — check robustness and fail-modes.
+    - path: ".claude/**"
+      instructions: |
+        Local hooks + review agents. Preserve anti-lockout and fail-open behavior; flag
+        changes that could brick a session or weaken the confidentiality hook.
+    - path: ".github/workflows/**"
+      instructions: |
+        CI. Require pinned major action versions (@v4, not @main), least-privilege
+        permissions, and job timeouts.
+    - path: "**/*.md"
+      instructions: |
+        Docs / methodology prose. Flag confidentiality leaks (real institutions or
+        employers, hiring / job-search artifacts, private local paths, secrets),
+        overclaims, and any regulatory citation that is wrong or stated as settled when
+        provisional. Flag broken internal links. Precise over polite.
+  tools:
+    ruff:
+      enabled: true
+    markdownlint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+
+chat:
+  auto_reply: true

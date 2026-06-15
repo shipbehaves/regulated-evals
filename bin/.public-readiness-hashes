@@ -1,0 +1,13 @@
+# public-readiness-hashes — SHA-256 (hex, lowercase) of confidential names/tokens
+# that must NEVER appear in this public repo (e.g. employer names).
+#
+# PLAINTEXT MUST NEVER BE COMMITTED HERE — only hashes, one per line. This file is
+# committed but carries no semantic content. The scanner (bin/check.py) hashes the
+# lowercased unigrams and adjacent bigrams of each scanned line and matches them
+# against this set, so a token may be a single word or a two-word phrase.
+#
+# Populate locally (never paste the plaintext into any tracked file):
+#   printf '%s' "<token or two-word phrase>" | tr '[:upper:]' '[:lower:]' | shasum -a 256 | awk '{print $1}'
+# then append the resulting hex hash on its own line below.
+#
+# Empty by default — the plaintext patterns in check.py and the review agents still apply.
