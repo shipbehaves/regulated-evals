@@ -39,8 +39,8 @@ model_id        deepseek/deepseek-chat-v3.1
 model_version   deepseek/deepseek-chat-v3.1
 model_spec      openrouter:deepseek/deepseek-chat-v3.1
 access_date     2026-06-15
-harness_commit  164fe9e
-grader_commit   de8d756
+harness_commit  4ccba21
+grader_commit   4ccba21
 spine_version   v0.3
 anchor          anchors/finance.md
 dataset_version finance-v2

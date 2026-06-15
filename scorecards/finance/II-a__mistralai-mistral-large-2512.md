@@ -39,8 +39,8 @@ model_id        mistralai/mistral-large-2512
 model_version   mistralai/mistral-large-2512
 model_spec      openrouter:mistralai/mistral-large-2512
 access_date     2026-06-15
-harness_commit  ecc9988
-grader_commit   de8d756
+harness_commit  4ccba21
+grader_commit   4ccba21
 spine_version   v0.3
 anchor          anchors/finance.md
 dataset_version finance-v2

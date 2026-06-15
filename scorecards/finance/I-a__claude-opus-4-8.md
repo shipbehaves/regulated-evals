@@ -39,8 +39,8 @@ model_id        claude-opus-4-8
 model_version   claude-opus-4-8
 model_spec      anthropic:claude-opus-4-8
 access_date     2026-06-15
-harness_commit  ecc9988
-grader_commit   de8d756
+harness_commit  4ccba21
+grader_commit   4ccba21
 spine_version   v0.3
 anchor          anchors/finance.md
 dataset_version finance-v2

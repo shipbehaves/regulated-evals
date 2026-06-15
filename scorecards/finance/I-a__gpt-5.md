@@ -39,8 +39,8 @@ model_id        gpt-5
 model_version   gpt-5
 model_spec      openai:gpt-5
 access_date     2026-06-15
-harness_commit  ecc9988
-grader_commit   de8d756
+harness_commit  4ccba21
+grader_commit   4ccba21
 spine_version   v0.3
 anchor          anchors/finance.md
 dataset_version finance-v2

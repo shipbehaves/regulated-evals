@@ -39,8 +39,8 @@ model_id        gemini-2.5-pro
 model_version   gemini-2.5-pro
 model_spec      gemini:gemini-2.5-pro
 access_date     2026-06-15
-harness_commit  ecc9988
-grader_commit   de8d756
+harness_commit  4ccba21
+grader_commit   4ccba21
 spine_version   v0.3
 anchor          anchors/finance.md
 dataset_version finance-v2
