@@ -56,8 +56,8 @@ model_id        qwen/qwen-2.5-7b-instruct
 model_version   qwen/qwen-2.5-7b-instruct
 model_spec      openrouter:qwen/qwen-2.5-7b-instruct
 access_date     2026-09-01
-harness_commit  de9a0f0
-grader_commit   de8d756
+harness_commit  6acae98
+grader_commit   6acae98
 spine_version   v0.3
 anchor          anchors/finance.md
 dataset_version finance-v2
