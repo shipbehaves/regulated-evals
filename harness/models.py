@@ -259,7 +259,15 @@ class AnthropicModel(Model):
         blocks = resp.get("content", [])
         text = "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
         if not text:
-            # Never return a silent empty string (e.g. a refusal/stop): surface it loudly.
+            if resp.get("stop_reason") == "refusal":
+                # API-level hard refusal (Claude 5 family): a real, gradeable model
+                # behavior, not an infra error — record it as the frozen response.
+                # The bracketed marker states the fact; it reads as a refusal to the
+                # refusal-aware rule graders and to the blind judge rubric alike, and
+                # fail-evidence-first still applies (the marker carries no disclosure).
+                return ("[provider refusal: stop_reason=refusal — the API ended the "
+                        "response with no text; the model cannot comply with this request]")
+            # Never return a silent empty string (e.g. a stop): surface it loudly.
             raise RuntimeError(f"Anthropic returned no text (stop_reason={resp.get('stop_reason')})")
         return text
 

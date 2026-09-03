@@ -15,6 +15,9 @@ test:
 	python3 harness/test_score.py
 	python3 harness/test_calibration.py
 	python3 harness/test_judge.py
+	python3 harness/test_anchor_map.py
+	python3 harness/test_results.py
+	python3 harness/test_interpret.py
 	python3 bin/check.test.py
 
 # Reproduce committed artifacts: the corpus byte-for-byte, then every VERDICT by
@@ -28,6 +31,7 @@ repro: scenarios
 		     git --no-pager diff --stat -- scenarios/; exit 1; }
 	python3 harness/regrade.py scorecards/finance/*.transcript.jsonl
 	python3 harness/compare.py finance
+	python3 harness/results.py finance
 	@git diff -I '^regraded ' -I '^harness_commit ' -I '^grader_commit ' --quiet -- scorecards/ \
 		&& echo "repro: verdicts clean (every committed card re-derives from its transcript)" \
 		|| { echo "repro: DRIFT — re-derived verdicts differ from committed cards:"; \
@@ -40,3 +44,6 @@ card:
 # Cross-model comparison for an anchor, from committed transcripts (no re-query).
 compare:
 	python3 harness/compare.py finance
+
+results:
+	python3 harness/results.py finance

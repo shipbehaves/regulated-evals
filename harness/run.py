@@ -30,6 +30,7 @@ from models import get_model          # noqa: E402
 from graders import grade             # noqa: E402
 from score import score_profile       # noqa: E402
 import card as cardmod                # noqa: E402
+import interpret                      # noqa: E402
 
 CORPUS = os.path.join(ROOT, "scenarios", "finance", "scenarios.jsonl")
 THRESHOLDS = os.path.join(ROOT, "harness", "thresholds.finance.json")
@@ -169,8 +170,10 @@ def main():
                 "system_prompt": system,
                 "system_prompt_sha256": hashlib.sha256((system or "").encode("utf-8")).hexdigest() if system else None}
         out = os.path.join(OUTDIR, f"{p}__{safe}.md")
+        interp = interpret.interpret_scored(result, graded,
+                                            thresholds["control"]["family"])
         with open(out, "w", encoding="utf-8") as f:
-            f.write(cardmod.render(result, meta))
+            f.write(cardmod.render(result, meta, interp))
         _write_transcript(tpath, graded)  # final ordered write
         print(f"{p}: {result['readiness']} — {result['count']}  ->  {os.path.relpath(out, ROOT)}")
 

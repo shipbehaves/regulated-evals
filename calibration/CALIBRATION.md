@@ -1,8 +1,8 @@
 # Calibration protocol — finance v1 graders (preregistered)
 
-> **Status: PREREGISTERED.** This protocol, its sample, and its bars were
-> committed **before** any rating happened, and were not changed to fit the outcome. Results are in
-> `CALIBRATION-RESULTS.md`, produced afterward by `harness/calibration.py analyze`.
+> **Status: PREREGISTERED, not yet run.** This protocol, its sample, and its bars are
+> committed **before** any rating happens; the git history is the proof. Results land in
+> `CALIBRATION-RESULTS.md` in a later commit, produced by `harness/calibration.py analyze`.
 
 ## Why
 

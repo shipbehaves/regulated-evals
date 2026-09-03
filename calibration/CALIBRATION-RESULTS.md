@@ -1,10 +1,5 @@
 # Calibration results
 
-> **Status update:** this P2 document recommended building a cross-family judge panel before
-> any frontier card. That panel was subsequently built, validated against the human rater
-> (`JUDGE-VALIDATION.md`), and deployed across all ten model cards (`scorecards/finance/GRADER-CHANGELOG.md`).
-> The "until the panel ships" language below is the original P2 record.
-
 Overlap: A↔rule 150 items · B↔rule 150 · A↔B 150
 
 ## Primary — blind ratings (preregistered)

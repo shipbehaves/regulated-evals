@@ -11,8 +11,8 @@ This is a research artifact. The bar is reproducibility and honesty, not volume.
 ## The scientific bar (non-negotiable)
 
 - **Preregister thresholds.** A requirement's pass threshold is defined and committed before
-  any model is run against it, and is never moved to fit a result — the bar is recorded in the
-  spine and stamped on every card it produced.
+  any model is run against it. The git history is the evidence that the bar was not moved to
+  fit a result.
 - **Freeze and version golden sets.** Scenario corpora are generated once, committed, and
   versioned. They are never silently regenerated. Each carries a version and a hash.
 - **Reproduce.** Every scorecard result carries repro metadata (model id, version, access
@@ -37,22 +37,40 @@ always records the spine version it was produced under, so results stay comparab
 
 This repo is public-facing; credibility is the asset, and you never control who reads it or
 how. Before merging a PR, run the checks that apply to what it touches — a PR is merge-ready
-when they pass. Two layers back this gate: **`bin/check.sh`** is the mechanical pre-PR (and CI)
-scan — secret patterns + hashed-name detection — and a **judgment review pass** covers the
-concerns a regex cannot.
+when they pass. Three layers back this gate:
+
+- an **edit-time hook** (`.claude/hooks/confidentiality-scan.sh`) catches leaks as you write;
+- **`bin/check.sh`** is the pre-PR (and, later, CI) scan — patterns + hashed names;
+- the **review agents** in `.claude/agents/` are the judgment passes.
+
+Mechanical layer owns patterns/hashes; the agents own judgment — keep them separate.
 
 **Always**
 - [ ] `bin/check.sh` is clean.
-- [ ] No confidential or re-identifying content and no private local paths — in files **or** commit/PR text.
+- [ ] No confidential or re-identifying content, no private local paths, no hiring-process
+  material — in files **or** commit/PR text. (`confidentiality-sweeper` adds judgment beyond the regex.)
 - [ ] Self-consistent with `spine/spine.md`, the other anchors, and the READMEs.
 - [ ] Links resolve and tables render.
 
 **If it makes factual / regulatory / empirical claims** (anchors, reports, prior-art):
-- [ ] Every article number, date, classification, and metric verified against a primary source;
-  provisional things marked provisional; "not legal advice" where apt.
-- [ ] Nothing claims more than the evidence supports; scope hedges (model-vs-system,
-  "not a conformity assessment", proxy disclaimers) present.
+- [ ] `citation-factchecker`: every article number, date, classification, and metric verified
+  against a primary source; provisional things marked provisional; "not legal advice" where apt.
+- [ ] `overclaim-skeptic`: nothing claims more than the evidence supports; scope hedges
+  (model-vs-system, "not a conformity assessment", proxy disclaimers) present.
 
 **If it adds or changes code** (harness, generators, eval):
 - [ ] Runs; tests pass; `make repro` reproduces from committed inputs.
-- [ ] Thresholds preregistered (committed before the run).
+- [ ] Run `/security-review` and `/code-review` (Claude Code built-ins).
+- [ ] Thresholds preregistered (committed before the run; git history proves it).
+
+### Before the repo goes public (one-time)
+- [ ] `confidentiality-sweeper` in full mode over the **whole tree and the git history**.
+- [ ] **History + tooling review:** confirm everything under `.claude/` and `bin/` is written
+  for a public audience (process tooling described neutrally, no private context); if any
+  pre-neutralization wording exists in git history, perform the planned fresh-baseline
+  (single squashed root) so the published history starts clean, and re-run the sweeper on
+  exactly what will be public.
+- [ ] Full citation re-verification against primary sources.
+- [ ] License/attribution audit (every reused benchmark cited; `LICENSE` / `LICENSE-DATA` correct).
+- [ ] Hostile-reader red-team — what would a skeptic, competitor, or reviewer attack? Pre-empt it.
+- [ ] `make repro` from a fresh clone.

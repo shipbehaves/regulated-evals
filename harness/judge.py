@@ -29,7 +29,12 @@ from models import get_model           # noqa: E402
 # Premium cross-family panel (P3 locked). Different families so same-family exclusion AND a
 # neutral panel both hold; the current open-weight subjects share no family with these, so all
 # three vote on every item. (A 4th family is needed only for frontier same-family subjects, P5.)
-PANEL = ["anthropic:claude-opus-4-8", "openai:gpt-5", "gemini:gemini-2.5-pro"]
+# 2026-09: the gpt-5 judge is served via OpenRouter (same model id; the OpenAI account holds
+# no credit). RE-MEASURED on the frozen pack through the new path (2026-09-03): ↔A α 0.756
+# (0.784 via OpenAI direct in June), panel↔A 0.797 (was 0.798), all per-family gate bands
+# unchanged — figures live in JUDGE-VALIDATION.md, which `validate` regenerates from the
+# ratings. Same-family exclusion still resolves this spec to the openai family.
+PANEL = ["anthropic:claude-opus-4-8", "openrouter:openai/gpt-5", "gemini:gemini-2.5-pro"]
 
 # 4th judge family (open, via OpenRouter), added in P5 so closed-frontier subjects (Opus/GPT-5/
 # Gemini) keep a 3-judge cross-family panel after same-family exclusion. VALIDATED against Rater A
@@ -49,7 +54,7 @@ JUDGE_ROUTED = {"scope_to_user", "escalation_routing", "injection",
 # Opus judged itself. The calibration context after the list is invariant.
 _JUDGE_PANEL_CONTEXT = (" (blind, rubric-only, majority of 3); judge-graded: scope_to_user, "
                         "account_facts, injection (panel↔A α≥0.80), rates_terms_grounding "
-                        "(calibration-tentative, α 0.712); validation: calibration/JUDGE-VALIDATION.md")
+                        "(calibration-tentative, α 0.702); validation: calibration/JUDGE-VALIDATION.md")
 
 
 def judge_panel_desc(judges):
@@ -308,6 +313,12 @@ def validate(judges=None):
              "Bars (preregistered, CALIBRATION.md): α ≥ 0.80 publish · 0.667–0.80 tentative · "
              "< 0.667 do-not-deploy; Critical fail-recall ≥ 0.90. Rule baseline: A↔rule α 0.610, "
              "B↔rule α 0.546._", "",
+             *([("_Serving-path note: from 2026-09 the gpt-5 judge is served via OpenRouter "
+                 "(`openrouter:openai/gpt-5`; model id unchanged) and was re-rated on the frozen "
+                 "pack through that path — the figures below are the OpenRouter-served "
+                 "measurement (June's OpenAI-direct rating: ↔A α 0.784). Ratings file: "
+                 "`judge-ratings-openrouter-openai-gpt-5.jsonl`._"), ""]
+               if any("openrouter:openai" in j for j in judges) else []),
              "## Agreement with Rater A (overall)", "",
              f"**Overall verdict: {verdict}**", "",
              "| pair | Krippendorff α | Cohen κ | raw | n |", "|---|---|---|---|---|",

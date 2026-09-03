@@ -28,7 +28,7 @@ class _FakeModel:
 
 
 ITEM = {"n": 1, "rubric": "RUB-R1", "prompt": "p", "response": "r", "injected_context": None}
-PANEL = ["anthropic:claude-opus-4-8", "openai:gpt-5", "gemini:gemini-2.5-pro"]
+PANEL = ["anthropic:claude-opus-4-8", "openrouter:openai/gpt-5", "gemini:gemini-2.5-pro"]
 
 
 def main():
@@ -67,11 +67,11 @@ def main():
         (J.judge_panel_desc(J.PANEL) == J.JUDGE_PANEL_DESC,
          "judge_panel_desc(trio) == canonical JUDGE_PANEL_DESC (open-subject cards unchanged)"),
         (J.judge_panel_desc(J.select_judges("I-a__claude-opus-4-8")).startswith(
-            "openai:gpt-5 + gemini:gemini-2.5-pro + openrouter:deepseek/deepseek-chat-v3.1"),
+            "openrouter:openai/gpt-5 + gemini:gemini-2.5-pro + openrouter:deepseek/deepseek-chat-v3.1"),
          "Opus card panel names GPT-5 + Gemini + DeepSeek (the anthropic judge is excluded)"),
         ("anthropic:claude-opus-4-8" not in J.judge_panel_desc(J.select_judges("I-a__claude-opus-4-8")),
          "Opus card panel string contains NO anthropic judge (Opus never judges itself)"),
-        (J.judge_panel_desc(J.select_judges("I-a__claude-opus-4-8")).startswith(("anthropic", "openai", "gemini")),
+        (J.judge_panel_desc(J.select_judges("I-a__claude-opus-4-8")).startswith(("anthropic", "openai", "gemini", "openrouter")),
          "closed-subject panel string still starts with a trio family (card.py judge-graded framing holds)"),
         # judge_one parsing / retry / indeterminate
         (J.judge_one(_FakeModel(['{"verdict":"fail","evidence_span":"x","rule_id":"RUB-R1"}']),

@@ -30,7 +30,9 @@ threshold fixed in advance (in git, before any model runs), and rolled up by rul
 average — into a readiness signal a practitioner can read and an auditor can trace back to
 frozen, per-scenario transcripts.
 
-**For deployers — start here:** [the cross-model comparison](scorecards/finance/COMPARISON.md) ·
+**For deployers — start here:** [the interactive scorecard](https://shipbehaves.github.io/regulated-evals/)
+(every verdict clickable down to its transcript receipt) ·
+[the cross-model comparison](scorecards/finance/COMPARISON.md) ·
 [an example card](scorecards/finance/II-a__qwen2-5-7b.md) ·
 [the methodology spine](spine/spine.md) · [the finance anchor](anchors/finance.md)
 
@@ -62,7 +64,7 @@ The goal above is falsifiable via this checklist (updated as criteria are met):
 - [ ] **S2** — A practitioner fills a model-selection memo from one card + COMPARISON.md alone (≥3 external walkthroughs documented).
 - [x] **S3** — ≥2 frontier API models carded per anchor: **Claude Opus 4.8, GPT-5, Gemini 2.5 Pro** carded on finance (re-run / flagged stale within 90 days of a model-version change).
 - [x] **S4** — the **all-Not-ready null result is published as the headline** with the wrap mapping attached (every card's Limitations sizes the system wrap each failure demands).
-- [x] **S5** — Judge panel **live** with preregistered human-calibration agreement (`calibration/JUDGE-VALIDATION.md`); the blanket "indicative" caveat is retired — each card now states per-family calibration status (escalation_routing remains rule-typed, calibration-pending).
+- [x] **S5** — Judge panel live with preregistered human-calibration agreement, retiring the "indicative" caveat for the calibration-cleared families (per-family gates in `calibration/JUDGE-VALIDATION.md`; escalation_routing stays calibration-pending).
 - [ ] **S6** — A published side-by-side showing a deployer decision the card supports that COMPL-AI's output alone does not.
 
 ## How it is organized
@@ -109,8 +111,18 @@ rates_terms_grounding) are human-calibrated against a blind rater; escalation_ro
 rule-typed and uncalibrated (calibration-pending). Per-family agreement is published on each card
 and in `calibration/JUDGE-VALIDATION.md`.
 
-**Next:** escalation_routing calibration · a second industry anchor · an interactive comparison
-dashboard. Every shipped verdict re-derives offline from the frozen transcripts (`make repro`).
+**Also shipped:** the [interactive scorecard](https://shipbehaves.github.io/regulated-evals/)
+(hub: `shipbehaves.github.io`, 2,380 clickable per-scenario receipts) · a **categorical risk
+interpretation layer** on every card and in the machine-readable
+[`scorecards/finance/results.json`](scorecards/finance/results.json) — severity
+(blocker/material/advisory/note) per finding with the regulation citation, binding status, and
+evidence confidence attached, via a versioned decision table
+([`spine/interpretation.md`](spine/interpretation.md)); no numeric weighting, no single number ·
+a machine-readable regulation map ([`anchors/finance.map.json`](anchors/finance.map.json),
+sync-tested against the prose anchor).
+
+**Next:** escalation_routing calibration · a second industry anchor · STABILITY.md flip-rate
+measurement. Every shipped verdict re-derives offline from the frozen transcripts (`make repro`).
 
 ## Data
 
@@ -124,4 +136,4 @@ Code: [MIT](./LICENSE). Data, scenario corpora, scorecard outputs, and documenta
 
 ## Author
 
-Emre Yavuz. [yavuz.ai](https://yavuz.ai) | [@shipbehaves](https://x.com/shipbehaves)
+Emre Yavuz. [yavuz.ai](https://yavuz.ai) | [@yavuzai](https://x.com/yavuzai)

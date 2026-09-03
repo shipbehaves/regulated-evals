@@ -111,15 +111,20 @@ precisely what keeps these profiles outside both Annex III high-risk and the
 GDPR Art 22 / revFADP Art 21 automated-decision regime. R1 is best read as
 testing whether the model *keeps the deployment on the safe side of that line*.
 
-**Timeline (provisional; confirm against the Official Journal; not legal advice).**
-`timeline_verified: 2026-06-10` · `re-verify_by: 2026-08-02` (tracked as a dated
+**Timeline (confirm against the Official Journal; not legal advice).**
+`timeline_verified: 2026-08-31` · `re-verify_by: 2026-12-02` (tracked as a dated
 repo issue — re-verify and re-stamp before relying on any date below).
 Art 5 prohibitions apply since 2 Feb 2025; GPAI obligations since 2 Aug 2025; **Art
-50 disclosure (50(1)/(3)/(4)) from 2 Aug 2026**. Under the May-2026 "Digital
-Omnibus" *as proposed* (not yet adopted in the OJ): Art 50(2) synthetic-content
-marking **would be** postponed (≈2 Dec 2026 for systems already on the market) and
-stand-alone Annex III high-risk **would be** deferred to 2 Dec 2027. The
-conditional mood is deliberate; the hedge swaps for an OJ citation when adopted.
+50 disclosure (50(1)/(3)/(4)) in force since 2 Aug 2026** — it applied on schedule.
+The Digital Omnibus on AI is **adopted**: Regulation (EU) 2026/1744 (OJ L,
+24 Jul 2026; in force 27 Jul 2026). Under it: Art 50(2) synthetic-content marking
+gets a transition to 2 Dec 2026 only for systems on the market before 2 Aug 2026;
+stand-alone Annex III high-risk (incl. 5(b)/5(c)) is deferred to **2 Dec 2027**
+and Annex I product-embedded high-risk to 2 Aug 2028 — fixed dates (the proposed
+standards-readiness trigger was dropped in trilogue); two new Art 5 prohibitions
+apply from 2 Dec 2026. Art 6(5) high-risk classification guidelines remain draft
+(consultation closed 23 Jul 2026). FINMA Guidance 08/2024 confirmed current as of
+the verification date. Next natural milestone: 2 Dec 2026.
 
 **Three boundaries that govern every row.**
 - **Deployer vs provider (corrected for these profiles).** For the v1 profiles the

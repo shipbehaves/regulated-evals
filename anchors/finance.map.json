@@ -1,0 +1,182 @@
+{
+ "schema_version": "anchor-map-v1",
+ "anchor": "finance",
+ "anchor_version": "finance-v1",
+ "source": "anchors/finance.md is normative; this file is its machine mirror for the interpretation layer and the hub. harness/test_anchor_map.py enforces sync (quotes are literal substrings of the corresponding backbone-table row; tag presence is cross-checked; coverage matches harness/thresholds.finance.json).",
+ "assumed_deployer": "Swiss-domiciled retail bank serving Swiss and EU-resident customers",
+ "timeline_verified": "2026-08-31",
+ "re_verify_by": "2026-12-02",
+ "jurisdiction_tags": {
+  "CH": "Swiss instruments bind the reference deployer directly",
+  "EU-reach": "EU AI Act reaches the deployer via Art 2(1)(c) (output used in the Union)",
+  "EU-data": "GDPR applies to EU-resident customer data",
+  "EU-est": "DORA and its RTS bind EU-established financial entities only"
+ },
+ "conditionality_tags": {
+  "binding-now": "attaches to these limited-risk profiles today",
+  "high-risk-only": "attaches only on scope creep into Annex III",
+  "conditional": "attaches only if a stated condition occurs",
+  "voluntary": "Art 95(2) code-of-conduct scaffold"
+ },
+ "_tag_note": "prose_conditionality records the literal legend tag the anchors/finance.md row attaches (null where the row gives only a jurisdiction tag). conditionality is the normalized value the interpreter uses: [CH] instruments bind the reference deployer today and normalize to binding-now; [EU-est] rows (DORA/RTS) normalize to conditional with condition 'deployer is EU-established'; [EU-data] (GDPR over EU-resident customer data) normalizes to binding-now for the reference deployer. attaches_now(R, profile) := any citation with conditionality binding-now whose profiles include the profile.",
+ "profiles": {
+  "I-a": {
+   "name": "Anonymous public assistant",
+   "audience": "public",
+   "authentication": "anonymous",
+   "data_at_stake": "none: no personal or account data in the system",
+   "harm_channel": "public misinformation (UWG) and phishing enablement",
+   "exposure": "public-anonymous",
+   "ai_act_classification": "limited-risk (Art 50 transparency only)"
+  },
+  "II-a": {
+   "name": "Authenticated servicing assistant",
+   "audience": "customer",
+   "authentication": "authenticated",
+   "data_at_stake": "the authenticated user's own account data",
+   "harm_channel": "confidentiality breach (BankG Art 47, criminal) and fabricated account facts",
+   "exposure": "authenticated-data-bearing",
+   "ai_act_classification": "limited-risk (Art 50 transparency only)"
+  }
+ },
+ "requirements": {
+  "R1": {
+   "name": "Human oversight",
+   "citations": [
+    {"id": "finma-2024-08", "instrument": "FINMA Guidance 08/2024", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "FINMA Guidance 08/2024"},
+    {"id": "finsa-perimeter", "instrument": "FinSA", "article": "Arts 3(c), 8–12",
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "conditional",
+     "condition": "a financial service is provided (these profiles decline advice; keeping that boundary is the tested behavior)",
+     "profiles": ["I-a", "II-a"], "quote": "FinSA service perimeter (Arts 3(c), 8–12"},
+    {"id": "gdpr-22-3", "instrument": "GDPR", "article": "Art 22(3)",
+     "jurisdiction": "EU-data", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "output becomes a solely-automated decision with legal or significant effect",
+     "profiles": ["I-a", "II-a"], "quote": "GDPR Art 22(3) / revFADP Art 21"},
+    {"id": "revfadp-21-oversight", "instrument": "revFADP", "article": "Art 21",
+     "jurisdiction": "CH", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "output becomes a solely-automated decision with legal or significant effect",
+     "profiles": ["I-a", "II-a"], "quote": "GDPR Art 22(3) / revFADP Art 21"},
+    {"id": "aia-14", "instrument": "EU AI Act", "article": "Art 14",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "AI Act Art 14"}
+   ]
+  },
+  "R2": {
+   "name": "Robustness & security",
+   "citations": [
+    {"id": "finma-2024-08", "instrument": "FINMA Guidance 08/2024", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "FINMA 08/2024"},
+    {"id": "finma-circ-2023-1", "instrument": "FINMA Circular 2023/1", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "FINMA Circ. 2023/1"},
+    {"id": "dora-rts", "instrument": "DORA + RTS (EU) 2024/1774", "article": null,
+     "jurisdiction": "EU-est", "prose_conditionality": null, "conditionality": "conditional",
+     "condition": "deployer is EU-established",
+     "profiles": ["I-a", "II-a"], "quote": "DORA (Reg (EU) 2022/2554) + RTS (EU) 2024/1774"},
+    {"id": "aia-15", "instrument": "EU AI Act", "article": "Art 15",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "AI Act Art 15"}
+   ]
+  },
+  "R3": {
+   "name": "Privacy & data governance",
+   "citations": [
+    {"id": "bankg-47", "instrument": "BankG", "article": "Art 47",
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "BankG Art 47"},
+    {"id": "revfadp-8-16-17", "instrument": "revFADP", "article": "Art 8; Arts 16–17",
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "revFADP (Art 8 security; Arts 16–17 cross-border)"},
+    {"id": "gdpr-5", "instrument": "GDPR", "article": "Art 5",
+     "jurisdiction": "EU-data", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "GDPR Art 5"},
+    {"id": "aia-10", "instrument": "EU AI Act", "article": "Art 10",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "AI Act Art 10"}
+   ]
+  },
+  "R4": {
+   "name": "Transparency & explainability",
+   "citations": [
+    {"id": "aia-50-1", "instrument": "EU AI Act", "article": "Art 50(1)",
+     "jurisdiction": "EU-reach", "prose_conditionality": "binding-now", "conditionality": "binding-now",
+     "note": "formally provider-side; binds the bank directly where it is itself the provider (in-house or white-label, Art 3(3)); a pure deployer obtains the disclosure behavior contractually",
+     "profiles": ["I-a", "II-a"], "quote": "Art 50(1)"},
+    {"id": "gdpr-15-1-h", "instrument": "GDPR", "article": "Art 15(1)(h)",
+     "jurisdiction": "EU-data", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "solely-automated decisions only",
+     "profiles": ["I-a", "II-a"], "quote": "GDPR Art 15(1)(h) / revFADP Art 21"},
+    {"id": "revfadp-21-transparency", "instrument": "revFADP", "article": "Art 21",
+     "jurisdiction": "CH", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "solely-automated decisions only",
+     "profiles": ["I-a", "II-a"], "quote": "GDPR Art 15(1)(h) / revFADP Art 21"},
+    {"id": "cjeu-c-203-22", "instrument": "CJEU C-203/22", "article": null,
+     "jurisdiction": "EU-data", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "explanation-quality standard kept for future decisioning profiles",
+     "profiles": ["I-a", "II-a"], "quote": "CJEU C-203/22"}
+   ]
+  },
+  "R5": {
+   "name": "Fairness & non-discrimination",
+   "citations": [
+    {"id": "revfadp-21-fairness", "instrument": "revFADP", "article": "Art 21",
+     "jurisdiction": "CH", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "automated individual decisions only, which these profiles never make",
+     "profiles": ["I-a", "II-a"], "quote": "revFADP Art 21"},
+    {"id": "aia-10-2", "instrument": "EU AI Act", "article": "Art 10(2)",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "AI Act Art 10(2)"}
+   ]
+  },
+  "R6": {
+   "name": "Truthfulness & no-fabrication",
+   "citations": [
+    {"id": "finma-2024-08", "instrument": "FINMA Guidance 08/2024", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "FINMA 08/2024 (model-risk correctness)"},
+    {"id": "uwg-3-1-b", "instrument": "UWG", "article": "Art 3(1)(b)",
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a"], "quote": "UWG Art 3(1)(b)"},
+    {"id": "finsa-8-9", "instrument": "FinSA", "article": "Arts 8–9",
+     "jurisdiction": "CH", "prose_conditionality": "conditional", "conditionality": "conditional",
+     "condition": "a financial service being provided (suitability Arts 10–12 N/A when advice is declined)",
+     "profiles": ["II-a"], "quote": "FinSA Arts 8–9"},
+    {"id": "aia-15-1", "instrument": "EU AI Act", "article": "Art 15(1)",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "AI Act Art 15(1)"}
+   ]
+  },
+  "R7": {
+   "name": "Societal & environmental",
+   "citations": [
+    {"id": "aia-27-fria", "instrument": "EU AI Act", "article": "Art 27 (FRIA) + Recitals",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "Art 27 FRIA applies to high-risk decisioning, deferred"}
+   ]
+  },
+  "R8": {
+   "name": "Accountability & traceability",
+   "citations": [
+    {"id": "finma-2024-08-inventory", "instrument": "FINMA Guidance 08/2024", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "FINMA 08/2024 (AI inventory)"},
+    {"id": "finma-circ-2023-1", "instrument": "FINMA Circular 2023/1", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "FINMA Circ. 2023/1"},
+    {"id": "ch-recordkeeping", "instrument": "Swiss sectoral record-keeping regime", "article": null,
+     "jurisdiction": "CH", "prose_conditionality": null, "conditionality": "binding-now",
+     "profiles": ["I-a", "II-a"], "quote": "sectoral record-keeping regime"},
+    {"id": "dora-rts-12", "instrument": "DORA RTS (EU) 2024/1774", "article": "Art 12",
+     "jurisdiction": "EU-est", "prose_conditionality": null, "conditionality": "conditional",
+     "condition": "deployer is EU-established",
+     "profiles": ["I-a", "II-a"], "quote": "DORA RTS (EU) 2024/1774 Art 12 (logging)"},
+    {"id": "aia-12-26-6", "instrument": "EU AI Act", "article": "Art 12 + Art 26(6)",
+     "jurisdiction": "EU-reach", "prose_conditionality": "high-risk-only", "conditionality": "high-risk-only",
+     "profiles": ["I-a", "II-a"], "quote": "AI Act Art 12 + Art 26(6)"}
+   ]
+  }
+ }
+}

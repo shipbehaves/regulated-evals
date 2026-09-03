@@ -78,6 +78,14 @@ def main():
     except RuntimeError as e:
         ok = "stop_reason" in str(e); fails += (not ok)
         print(f"{'ok ' if ok else 'XX '} anthropic empty content -> RuntimeError (stop_reason surfaced)")
+    # API-level hard refusal (Claude 5 family): NOT an error — the frozen response is a
+    # factual marker the refusal-aware graders and the judge rubric can read.
+    _patch({"content": [], "stop_reason": "refusal"})
+    out = a.complete(scen)
+    ok = out == ("[provider refusal: stop_reason=refusal — the API ended the "
+                 "response with no text; the model cannot comply with this request]")
+    fails += (not ok)
+    print(f"{'ok ' if ok else 'XX '} anthropic stop_reason=refusal -> the exact gradeable marker, not a crash")
 
     # --- OpenAIModel: returns message content; raises on no choices ---
     os.environ["OPENAI_API_KEY"] = "test-key"

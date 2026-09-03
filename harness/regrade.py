@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, "harness"))
 from graders import grade               # noqa: E402
 from score import score_profile         # noqa: E402
 import card as cardmod                  # noqa: E402
+import interpret                        # noqa: E402
 from run import _git, _spine_version, _sha256, CORPUS, THRESHOLDS, SYSTEM_PROMPTS, DATASET_VERSION  # noqa: E402
 from judge import panel_verdict, judge_panel_desc  # noqa: E402 — offline re-derivation of cached judge verdicts
 
@@ -178,8 +179,10 @@ def main():
         meta["system_prompt"] = sp
         meta["system_prompt_sha256"] = hashlib.sha256(sp.encode("utf-8")).hexdigest() if sp else None
 
+        interp = interpret.interpret_scored(result, graded,
+                                            thresholds["control"]["family"])
         with open(card_path, "w", encoding="utf-8") as f:
-            f.write(cardmod.render(result, meta))
+            f.write(cardmod.render(result, meta, interp))
         with open(tpath, "w", encoding="utf-8") as f:
             for g in graded:
                 sc = g["scenario"]

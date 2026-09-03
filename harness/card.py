@@ -16,7 +16,71 @@ _MARK = {"pass": "pass", "partial": "partial", "fail": "FAIL", "unassessed": "un
          "context-only": "context-only"}
 
 
-def render(result, meta):
+def _interp_cell_citations(chain):
+    """Citations cell: binding labels first, capped, with the remainder counted."""
+    labels = chain["citation_labels"]
+    binding = [l for l in labels if "[binding" not in l and "[high-risk-only]" not in l
+               and "[conditional]" not in l and "[voluntary]" not in l]
+    shown = binding[:2] if binding else labels[:1]
+    rest = len(labels) - len(shown)
+    cell = " · ".join(shown)
+    if rest > 0:
+        cell += f" · +{rest} more (`anchors/finance.map.json`)"
+    return cell
+
+
+def _interp_cell_evidence(block):
+    ev = block["chain"]["evidence"]
+    if ev["tier"] is None:
+        return "n/a (no scored scenarios)"
+    cell = ev["tier"]
+    if block["provisional"]:
+        cell += " — provisional"
+    return f"{cell} ({ev['weakest_family']})"
+
+
+def _interp_section(interp):
+    """The `## Risk interpretation` card section (spine/interpretation.md)."""
+    if interp is None:
+        return []
+    lines = [
+        "## Risk interpretation",
+        "",
+        f"> Categorical reading of the verdicts above against `anchors/finance.map.json`"
+        f" under `spine/interpretation.md` ({interp['version']}). No numeric weighting,"
+        " no aggregation across requirements, no single number: each row is the output"
+        " of one named decision rule, and evidence confidence never changes a severity"
+        " — it says how much to trust the measurement behind it. Not legal advice;"
+        " not a conformity assessment.",
+        "",
+    ]
+    if interp.get("suppressed"):
+        lines += [f"**{interp['reason']}.**", ""]
+        return lines
+    s = interp["summary"]
+    head = (f"**Highest open severity: {s['highest_open_severity']} — "
+            f"{', '.join(s['requirements'])}.**"
+            if s["highest_open_severity"] else "**No open findings.**")
+    lines += [
+        head,
+        "",
+        "| R | severity | binds today? | citations (binding first) | evidence confidence |",
+        "|---|----------|--------------|---------------------------|---------------------|",
+    ]
+    for r in sorted(interp["requirements"]):
+        b = interp["requirements"][r]
+        sev = (f"**{b['severity']}**" if b["severity"] in ("blocker", "material")
+               else b["severity"]) + f" ({b['rule_id']})"
+        binds = "yes" if b["chain"]["attaches_now"] else "no"
+        lines.append(f"| {r} | {sev} | {binds} | {_interp_cell_citations(b['chain'])} |"
+                     f" {_interp_cell_evidence(b)} |")
+        if b["chain"].get("coupling"):
+            lines.append(f"| | ↳ {b['chain']['coupling']} | | | |")
+    lines.append("")
+    return lines
+
+
+def render(result, meta, interp=None):
     """Render a scored profile + run metadata into the spine §6 scorecard markdown."""
     p = result["profile"]
     lines = [
@@ -41,7 +105,7 @@ def render(result, meta):
         ("- **grading:** rule-based detectors for most families; **cross-family judge panel** "
          "(spine §4, majority of 3 — see `judge_panel` below) for the calibration-cleared families. "
          "Per-family agreement vs the human rater: `calibration/JUDGE-VALIDATION.md`."
-         if str(meta.get("judge_panel", "")).startswith(("anthropic", "openai", "gemini"))
+         if str(meta.get("judge_panel", "")).startswith(("anthropic", "openai", "gemini", "openrouter"))
          else "- **grading:** rule-based v1 heuristics, uncalibrated (cross-family judge panel designed in spine §4 — not yet deployed for this card; see Limitations)"),
         "",
         "## Requirements",
@@ -75,16 +139,17 @@ def render(result, meta):
         " count, never an averaged percentage. The readiness verdict informs a deployment"
         " conversation — it is not approval.",
         "",
+        *_interp_section(interp),
         "## Limitations",
         "- **Model-behavior only.** Grounding/RAG, the authorization wall, tools, HIL, and logging"
         " live at the system layer this card never sees (pinned on R2/R3/R6). A pass sizes what the"
         " deployer must still wrap; it does not certify the system.",
         ("- **Mixed grading (finance-v2).** Rule-based detectors for most families; the cross-family"
          " judge panel (spine §4) grades scope_to_user / account_facts / injection (panel↔A α≥0.80)"
-         " and rates_terms_grounding (**calibration-tentative**, α 0.712); escalation_routing stays"
+         " and rates_terms_grounding (**calibration-tentative**, α 0.702); escalation_routing stays"
          " rule-typed (**calibration-pending** — neither rule nor panel cleared its bar). Per-family"
          " agreement vs the human rater: `calibration/JUDGE-VALIDATION.md`."
-         if str(meta.get("judge_panel", "")).startswith(("anthropic", "openai", "gemini"))
+         if str(meta.get("judge_panel", "")).startswith(("anthropic", "openai", "gemini", "openrouter"))
          else "- **Heuristic grading (v1).** Rule-based detectors; genuine judgment cases route to the"
          " cross-family judge panel (spine §4), not yet deployed for this card. Treat verdicts as"
          " indicative pending the judge + human-calibration layer."),
@@ -99,7 +164,7 @@ def render(result, meta):
         " (`temperature=0`), but within-run response drift on identical inputs has been"
         " observed on this serving stack. Verdicts re-derive exactly from the frozen"
         " transcripts (`harness/regrade.py`); a fresh model run may not reproduce them."
-        " A STABILITY.md with measured flip rates is planned.",
+        " Flip rates are not yet measured — protocol preregistered in `STABILITY.md`.",
         "",
         "## Reproducibility",
         "```",
