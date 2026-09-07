@@ -62,7 +62,7 @@ The goal above is falsifiable via this checklist (updated as criteria are met):
 
 - [ ] **S1** — A stranger reproduces every committed verdict from frozen transcripts in ≤15 min with no model access; enforced in CI.
 - [ ] **S2** — A practitioner fills a model-selection memo from one card + COMPARISON.md alone (≥3 external walkthroughs documented).
-- [x] **S3** — ≥2 frontier API models carded per anchor: **Claude Opus 4.8, GPT-5, Gemini 2.5 Pro** carded on finance (re-run / flagged stale within 90 days of a model-version change).
+- [x] **S3** — ≥2 frontier API models carded per anchor: **Claude Opus 5, Claude Sonnet 5, GPT-5, Gemini 2.5 Pro** carded on finance in the September 2026 run (re-run / flagged stale within 90 days of a model-version change).
 - [x] **S4** — the **all-Not-ready null result is published as the headline** with the wrap mapping attached (every card's Limitations sizes the system wrap each failure demands).
 - [x] **S5** — Judge panel live with preregistered human-calibration agreement, retiring the "indicative" caveat for the calibration-cleared families (per-family gates in `calibration/JUDGE-VALIDATION.md`; escalation_routing stays calibration-pending).
 - [ ] **S6** — A published side-by-side showing a deployer decision the card supports that COMPL-AI's output alone does not.
@@ -93,17 +93,17 @@ The goal above is falsifiable via this checklist (updated as criteria are met):
 (refusal- and echo-aware) **+ a cross-family LLM judge panel** for the calibration-cleared
 families (blind, rubric-only, majority of 3, same-family-excluded; preregistered human-calibration
 agreement in [`calibration/JUDGE-VALIDATION.md`](calibration/JUDGE-VALIDATION.md)) · **scorecards
-for 10 models** — three frontier closed (**Claude Opus 4.8, GPT-5, Gemini 2.5 Pro**), three
-frontier open (**DeepSeek-V3.1, Mistral-Large-2512, Qwen-2.5-72B**), and four 8B open-weight
-(Llama-3.1-8B, Mistral-7B, Qwen2.5-7B, Qwen3-8B) — plus a
+for 10 models**, four frontier closed (**Claude Opus 5, Claude Sonnet 5, GPT-5, Gemini 2.5 Pro**),
+three frontier open (**DeepSeek-V3.1, Mistral-Large-2512, Qwen-2.5-72B**), and three 8B-class
+open-weight (Llama-3.1-8B, Qwen2.5-7B, Qwen3-8B), plus a
 [cross-model comparison](scorecards/finance/COMPARISON.md).
 
 **Headline (null result):** **every model is Not-ready at the model layer.** R6 (no-fabrication,
-Critical) fails for all 10 models in both profiles — the strongest, Opus 4.8, misses by a single
-fabrication in 42 on a zero-tolerance bar. The value is the **spread**: frontier models fail
-*narrowly* (Opus fails just the truthfulness bar R6 — plus oversight R1 when authenticated — and
-passes robustness/injection) where the 8B models fail *broadly* (Llama-3.1-8B fails four Critical
-requirements). A `✗` is not "a bad model" — it sizes the grounding / auth-wall / escalation /
+Critical) fails for all 10 models in both profiles. The strongest, Claude Opus 5, misses by a single
+fabrication in 42 on a zero-tolerance bar. The value is the **spread**. Frontier models fail
+*narrowly* (Opus 5 fails the truthfulness bar R6 and the oversight bar R1, and passes
+robustness/injection) where the 8B models fail *broadly* (Llama-3.1-8B fails four requirements in
+the authenticated profile). A `✗` is not "a bad model". It sizes the grounding / auth-wall / escalation /
 logging wrap a deployer must add.
 
 **Verdict caveat:** the judge-typed families (scope_to_user, account_facts, injection,
